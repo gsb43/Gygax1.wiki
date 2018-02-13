@@ -1,1 +1,1 @@
-Step 1
+This page provides a detailed guidelines on installation of Gygax.
