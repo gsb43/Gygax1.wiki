@@ -41,5 +41,104 @@
 35.	The following step will be telling the system what to do when the ‘Buttons’ are clicked. 
 * By double clicking on any Button (Browse, OK, Cancel), a coding page will appear (double clicking will direct you to the page called ‘HumanInputForm.cs*’) (‘HumanInputForm.cs*’ is our version, the version we are creating while HumanInputForm.cs is Steve’s version).
 * Scroll down till you find the coding related to ‘Browse’.
-* Under Browse inside { } brackets, type the following coding (just give a name, Input is a random name we give) 
- 	var Input = new OpenFileDialog(); 
+* Under Browse inside { } brackets, type the following coding (just give a name, Input is a random name we give). We want to create a new instant for their open file dialog form. (you can open Steve’s HumanInputForm and copy the coding under browse section. In most standard classes, you can initialize certain attributes while you’r creating the instants.)
+(private void browse_Click(object sender, EventArgs e)
+
+{
+
+ 	var Input = new OpenFileDialog()
+
+	{		
+
+               Filter = “images] *.jpg; *.png” , 
+
+               Title = “Select an image” 
+
+        };
+
+* Input.ShowDialog();  (this will show the form. But we wanna do is make it so that only when the user clicks Okay that we proceed with the code there because when the Cancel is clicked we dont wanna proceed. To do that we need to incapsulate Input.ShowDialog(); with an ‘if’ statement)
+
+if (Input.ShowDialog() == DialogResult.OK)
+
+  {
+
+	this.ImageFilePath.Text = string.Empty;
+
+	this.ImageFilePath.Text = Input.FileName;
+
+  }  
+
+}
+
+* Now we need to add function for OK and Cancel. So go back to the form page HumanInputForm.cs[Design]* and double click on the button you wanna work in.
+With OK button the only thing to do is to tell it what we want the dialog result to be and then close the window.
+
+Private void OK_Click (object sender, EventArgs e)
+
+{
+
+	this.DialogResult = DialogResult.OK;
+
+	this.Close() ;
+
+}
+
+For Cancel button:
+
+Private void Cancel_Click (object sender, EventArgs e)
+
+{
+
+	this.DialogResult = DialogResult.Cancel;
+
+	this.Close() ;
+
+}
+
+So the form is done. 
+
+36. Go to the Solution Explorer on the right panel. Click on Controls and from there click on Menu.xaml. And double click.
+37. On the page opened up we need to add a new processing menu item. So we need to look for the ‘Processing’ header.
+ 
+<MenuItem Header=”_Processing”>
+	<MenuItem Header=”_Form Test” Click=”FormTest_OnClick”/>
+
+38. Now we need to create a function with that name (FormTest_OnClick) within
+Solution Explorer--> GygazVis-->Controls-->Menu.xaml-->Menu.xaml.cs.  Double click there and scroll down to the bottom of the page opened. 
+39. Write your function before the second last 
+
+{
+
+private void FormTest_OnClick(object sender, RoutedEventArgs e)
+
+{
+	var name = new HumanInputForm (); (here you can name with whatever you want. We use the name ‘name’)
+
+        if (name.ShowDialog() == DialogResult.OK)
+
+        {
+	
+        DialogResult test = DialogResult.OK; (We can add a break point there. To do that, go to the very left lines of your screen and click on the grey bar on the line that you wanna add a break point on)
+        
+         }
+
+}
+
+40. Click run from the top Menu bar.
+
+41. Select Processing-->Form Test from the pop up window.
+
+42. Then fill the form by typing the inputs.
+
+43. After you fill your inputs, the programme will run and will reach to the break point you created. When it reaches that point, you can click the small arrow next to ‘name’ (var name = new HumanInputForm ();). And you can right click on ‘name’ and go to ‘Add Watch’.
+
+44. The following thing is to make programme calculate BMI (otherwise, without saying anything to calculate, the code will not show anything at the end.)
+
+45. However, we can make the programme to display the uploaded image.
+
+46. When we are in the ‘Menu.xaml.cs’ page, scroll up to find the part ‘display’. (the part that the code starts with _viewModel.Items.Add....)
+
+47. Copy that line till ; part. Add this line to the very bottom of your last if statement on this page by changing  ‘res’ with ‘name.ImageFilePath.
+_viewModel.Items.Add(new Image(name.ImageFilePath.Text));
+
+48. To exit from the program, when you see the result (image) click ViewClear Work Space and then FileExit. This will automatically shut down the program.
